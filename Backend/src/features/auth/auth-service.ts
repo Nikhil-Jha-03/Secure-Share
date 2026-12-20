@@ -44,6 +44,9 @@ const loginService = async (
       expiresIn: "1h",
       algorithm: "HS256",
     });
+
+    _res.setHeader("Authorization", `Bearer ${token}`); // Set the token in the response header
+
     return {
       success: true,
       message: "Login successful",
