@@ -1,27 +1,31 @@
 import type { Response } from "express";
 
+export interface ServiceResult {
+  success: boolean;
+  message: string;
+  statusCode: number;
+  data?: any | undefined;
+  errors?: any | undefined;
+}
+
 export const successResponse = (
-  res: Response,
   statusCode: number,
   message: string,
   data?: any,
-): Response => {
-  return res.status(statusCode).json({
-    success: true,
-    message,
-    data,
-  });
-};
+): ServiceResult => ({
+  success: true,
+  message,
+  statusCode,
+  data,
+});
 
 export const errorResponse = (
-  res: Response,
   statusCode: number,
   message: string,
   errors?: any,
-): Response => {
-  return res.status(statusCode).json({
-    success: false,
-    message,
-    errors,
-  });
-};
+): ServiceResult => ({
+  success: false,
+  message,
+  statusCode,
+  errors,
+});

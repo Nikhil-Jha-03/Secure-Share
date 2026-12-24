@@ -9,18 +9,26 @@ const authController = {
 
         const result : ServiceResult  = await authService.loginService(req, res);
         if (result.success) {
-            successResponse(res, 200, result.message, result.data);
+            return res.status(200).json(result.data); // success response
+
+            successResponse(200, result.message, result.data);
         } else {
-            errorResponse(res, result.statusCode ?? 400, result.message);
+            errorResponse(result.statusCode ?? 400, result.message);
         }
     },
 
     register: async (req: Request, res: Response) => {
         const result = await authService.registerService(req, res);
         if (result.success) {
-            successResponse(res, 201, result.message, result.data);
+            
+            return res.status(201).json(result.data);
         } else {
-            errorResponse(res, result.statusCode ?? 400, result.message);
+            return res.status(result.statusCode ?? 400).json({
+                success: false,
+                message: result.message,
+                });
+
+            errorResponse(result.statusCode ?? 400, result.message);
         }
     }
 }
