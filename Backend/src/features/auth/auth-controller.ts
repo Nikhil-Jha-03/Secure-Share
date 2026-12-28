@@ -13,22 +13,22 @@ const authController = {
 
             successResponse(200, result.message, result.data);
         } else {
-            errorResponse(result.statusCode ?? 400, result.message);
+            return res.status(result.statusCode ?? 400).json({
+                success: false,
+                message: result.message,
+            });
         }
     },
 
     register: async (req: Request, res: Response) => {
         const result = await authService.registerService(req, res);
         if (result.success) {
-            
             return res.status(201).json(result.data);
         } else {
             return res.status(result.statusCode ?? 400).json({
                 success: false,
                 message: result.message,
                 });
-
-            errorResponse(result.statusCode ?? 400, result.message);
         }
     }
 }

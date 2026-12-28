@@ -4,6 +4,7 @@ import cors from "cors";
 import config from "./config/config.js";
 import router from "./api/v1/index.ts";
 import { isLoggedIn } from "./middleware/isLoggedin.ts";
+import { multerErrorHandler } from "./middleware/multer-error.middleware.ts";
 
 const app = express();
 
@@ -20,6 +21,7 @@ app.use(express.json());
 app.use(express.static("public"));
 app.use(express.urlencoded({ extended: true }));
 app.use("/api/v1", router);
+app.use(multerErrorHandler)
 
 app.get("/", (req, res) => {
   console.log("hello : ", process.env.DATABASE_URL, "NIKH");

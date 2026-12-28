@@ -17,6 +17,7 @@ const userController = {
   },
 
   // GET /user/:id - Get user by ID
+  
   getById: async (req: Request, res: Response) => {
     const result = await userService.getUserByIdService(req, res);
     
